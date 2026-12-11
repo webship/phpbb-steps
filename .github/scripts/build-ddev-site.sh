@@ -157,10 +157,19 @@ ddev exec -d "$BOARD" "php install/phpbbcli.php install install/install-config.y
 # The board refuses to work for anyone but its administrators while the folder of the installer is there.
 ddev exec "rm -rf ${BOARD}/install" < /dev/null
 
-# The extension the release bundles: off, and out of the database.
-if board_cli extension:show | grep -q 'phpbb/viglink'; then
+# The extension the release bundles: off, and out of the database. Left on, it sends the founder's first visit
+# of the administration control panel each day to "Help support phpBB" instead of its first page. The list is
+# read whole before it is searched: `grep -q` stops reading at the first match, and under pipefail the command
+# it cuts off then fails the test now and then, which left the extension on.
+extensions="$(board_cli extension:show)"
+if grep -q 'phpbb/viglink' <<< "$extensions"; then
   board_cli extension:disable phpbb/viglink > /dev/null || true
   board_cli extension:purge phpbb/viglink > /dev/null || true
+fi
+enabled="$(board_cli extension:show | sed -n '/^Enabled/,/^Disabled/p')"
+if grep -q 'phpbb/viglink' <<< "$enabled"; then
+  echo "The bundled extension phpbb/viglink is still enabled." >&2
+  exit 1
 fi
 
 # The settings of a test run, the accounts, the test content.
