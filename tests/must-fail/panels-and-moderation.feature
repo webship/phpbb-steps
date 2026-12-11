@@ -99,6 +99,12 @@ Feature: Assertions of the control panels and of moderation that must fail
     When I go to the administration control panel
     Then the board statistic "Board version" should be "9.9"
 
+  Scenario: A figure of the board on a page of the panel that lists none
+    Fails with: The board statistic "Board version" is not shown: the page lists no figures of the board
+    Given I am a logged in user with the "administrator" user
+    When I open "Board settings" under "General" in the administration control panel
+    Then the board statistic "Board version" should be "3.3"
+
   Scenario: The setting of the board
     Fails with: The setting "Site name" is "Webship test board", not "Another board"
     Given I am a logged in user with the "administrator" user
