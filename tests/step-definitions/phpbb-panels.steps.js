@@ -414,7 +414,14 @@ Then(/^the notifications menu should (not )?list "([^"]*)"$/, async function (no
  */
 Then(/^the board statistic "([^"]*)" should be "([^"]*)"$/, async function (label, expected) {
   if ((await panelOnScreen(this)) !== 'administration') throw friendly({ message: `The page is not the administration control panel: ${await h.pageSummary(this)}.`, hint: 'Open it first: When I go to the administration control panel' });
-  const cells = (await this.page.locator('#main table').first().locator('tbody td').allTextContents()).map(h.clean);
+  // The figures are the first table of the page: wait for them as long as the other web-first steps wait.
+  const first = this.page.locator('#main table').first().locator('tbody td');
+  await first.nth(1).waitFor({ state: 'attached', timeout: h.budget(this) }).catch(() => {});
+  const cells = (await first.allTextContents()).map(h.clean);
+  if (cells.length < 2) {
+    const tables = await this.page.locator('#main table').count();
+    throw friendly({ message: `The board statistic "${label}" is not shown: the page lists no figures of the board (${tables} table${tables === 1 ? '' : 's'} on it); ${await h.pageSummary(this)}.`, hint: 'The figures are on the first page of the administration control panel ("Welcome to phpBB"): When I go to the administration control panel' });
+  }
   const figures = {};
   for (let i = 0; i + 1 < cells.length; i += 2) figures[h.normal(cells[i])] = cells[i + 1];
   const found = figures[h.normal(label)];
