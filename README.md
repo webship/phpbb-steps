@@ -608,6 +608,10 @@ sending its bare address back to the board index, a search of all the words of a
 the index leaves short words out, a "New Topic" button that stays a link in a locked forum and leads to "Forum
 locked".
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
