@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/phpbb-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/phpbb-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/phpbb-steps) · [GitHub](https://github.com/webship/phpbb-steps) · [Issues](https://github.com/webship/phpbb-steps/issues) · [Releases](https://github.com/webship/phpbb-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/phpbb-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for phpBB boards, with [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD
 browser automation harness built on Playwright and Cucumber-js.
 
@@ -264,8 +268,12 @@ feeds, the contact page, and everything the administration control panel changes
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/phpbb-steps
+npm install --save-dev webship-js @webship-js/phpbb-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-phpbb`](https://webship.co/docs/webship-workspace/1.0.x/plugins/phpbb) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-phpbb#install).
 
 ## The test site
 
@@ -328,6 +336,19 @@ with `TIDY_ONLY=1` it removes what a run that was stopped half way left (the tes
 - **Failures say what was found.** `The forum "General discussion" lists no topic "Sourdough". On this page: "Board
   rules", "Start here: how this board works", …`, `The moderator tools of the topic offer no "Unlock topic". They
   offer: "Lock topic", "Delete topic", …`, with a hint on where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of phpBB (the build makes them with its own tools).
+
+| User | Role in phpBB | What they can do |
+| --- | --- | --- |
+| `administrator` | Founder / Administrators | Everything |
+| `moderator` | Global moderators | Moderates every forum |
+| `member` | Registered users | Posts |
+| `newmember` | Newly registered users | Posts wait for approval |
+
+Roles as phpBB documents them: https://www.phpbb.com/support/docs/en/3.3/ug/adminguide/permissions_roles/
 
 ## Accounts
 
